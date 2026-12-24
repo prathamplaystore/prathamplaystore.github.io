@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prathamplaystore-svg · projects</title>
+<meta name="description" content="Small, useful things: a daily find-the-human game, a GPU governor for local AI, and a safe photo duplicate finder.">
+<meta property="og:title" content="prathamplaystore-svg · projects">
+<meta property="og:description" content="sloppd, ai-governor and photo-dedupe.">
+<meta property="og:image" content="https://prathamplaystore-svg.github.io/img/sloppd-light.png">
+<style>
+:root {
+  --bg: #f7f5f0; --panel: #ffffff; --fg: #1d1b18; --muted: #6b655c; --line: #e4dfd5;
+  --accent: #1f6f6a; --chip: #efebe3; --live: #2e7d4f;
+  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161513; --panel: #1f1d1a; --fg: #ece6db; --muted: #a29a8c; --line: #2f2c27;
+          --accent: #6cc3b9; --chip: #2a2723; --live: #7fd19f; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--sans); }
+main { max-width: 980px; margin: 0 auto; padding: 56px 24px 40px; }
+a { color: var(--accent); }
+header h1 { font: 700 2.1rem/1.2 var(--serif); margin: 0 0 8px; }
+header p { color: var(--muted); margin: 0; max-width: 620px; }
+.project { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center;
+           padding: 40px 0; border-top: 1px solid var(--line); }
+.project:first-of-type { margin-top: 40px; }
+.project.flip .shot { order: 2; }
+.shot img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
+.shot .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.shot .code { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px;
+              font: .8rem/1.55 var(--mono); overflow-x: auto; white-space: pre; color: var(--fg); }
+.shot .code .k { color: var(--accent); }
+.shot .code .m { color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.tag { font: .72rem/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; background: var(--chip);
+       color: var(--muted); padding: 5px 8px; border-radius: 4px; }
+.tag.live { color: var(--live); }
+.tag.live::before { content: "● "; }
+h2 { font: 700 1.6rem/1.2 var(--serif); margin: 0 0 6px; }
+.lede { font: italic 1.05rem/1.4 var(--serif); color: var(--muted); margin: 0 0 14px; }
+.project p { margin: 0 0 12px; }
+ul { margin: 0 0 16px; padding-left: 1.1em; }
+li { margin: 3px 0; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; text-decoration: none; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line);
+       background: var(--panel); color: var(--fg); font-size: .92rem; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.btn:hover { border-color: var(--accent); }
+.note { font-size: .85rem; color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding-top: 24px; color: var(--muted); font-size: .9rem; }
+.shot img.dark-only { display: none; }
+@media (prefers-color-scheme: dark) { .shot img.dark-only { display: block; } .shot img.light-only { display: none; } }
+@media (max-width: 760px) {
+  main { padding-top: 36px; }
+  .project { grid-template-columns: 1fr; gap: 20px; }
+  .project.flip .shot { order: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Small, useful things</h1>
+    <p>A game, and two tools that grew out of problems on one home PC. The tools are open source,
+       and help making them better is very welcome.</p>
+  </header>
+
+  <section class="project">
+    <div class="shot">
+      <div class="pair">
+        <img class="light-only" src="img/sloppd-light.png" alt="sloppd's daily puzzle: a question, a one-minute timer, and four blurred answers waiting behind Tap to start">
+        <img class="dark-only" src="img/sloppd-dark.png" alt="sloppd's daily puzzle in the dark theme">
+        <img src="img/sloppd-about.png" alt="sloppd's About page explaining the game, the AI stories and the Ace, Ass and Acid labels">
+      </div>
+    </div>
+    <div>
+      <div class="tags"><span class="tag live">live</span><span class="tag">web game</span><span class="tag">React</span><span class="tag">Supabase</span></div>
+      <h2>sloppd</h2>
+      <p class="lede">Three are AI. Tap the human.</p>
+      <p>A daily one-minute game. Four entries a day (answers, drawings, artwork or web pages):
+         three made by AI, one by a person. Find the human before the clock runs out.</p>
+      <p>Then three real AI stories, each labelled <b>Ace</b> (clearly good), <b>Ass</b> (clearly bad) or
+         <b>Acid</b> (cuts both ways), and you say whether you agree.</p>
+      <ul>
+        <li>No account needed, and no names stored: picks are filed under a random ID made in your browser.</li>
+        <li>Light and dark themes, a streak counter, and a new puzzle every day.</li>
+      </ul>
+      <div class="links">
+        <a class="btn primary" href="https://sloppd.vercel.app/">Play today's puzzle</a>
+        <a class="btn" href="https://sloppd.vercel.app/about">About</a>
+      </div>
+      <p class="note" style="margin-top:12px">The source is private for now.</p>
+    </div>
+  </section>
+
+  <section class="project flip">
+    <div class="shot">
+      <img class="light-only" src="img/ai-governor-light.png" alt="ai-governor panel: YIELDED because Cyberpunk 2077 is running, with override buttons and the people-with-priority list">
+      <img class="dark-only" src="img/ai-governor-dark.png" alt="ai-governor panel in the dark theme, model active">
+    </div>
+    <div>
+      <div class="tags"><span class="tag">open source</span><span class="tag">Windows</span><span class="tag">Python</span><span class="tag">local AI</span></div>
+      <h2>ai-governor</h2>
+      <p class="lede">Your local model gets the GPU whenever nobody else needs it.</p>
+      <p>One graphics card, a local AI model, a Steam library, image pipelines and more than one person.
+         ai-governor stops the model the moment a game, a render, another GPU-hungry program or another
+         person signing in needs the card, and brings it back when they're done.</p>
+      <ul>
+        <li>Model off within a second of a game starting; back after a quiet wait.</li>
+        <li>People with priority: their programs are never touched, yours step aside.</li>
+        <li>Pause, wake, force-all and "GPU to me now", from a local panel or the command line.</li>
+        <li>Works with llama.cpp, LM Studio, Ollama and ComfyUI; notifications with your own keys.</li>
+      </ul>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/prathamplaystore-svg/ai-governor">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="project">
+    <div class="shot">
+<div class="code"><span class="m">$ photodedupe scan D:\ --label external</span>
+<span class="m">$ photodedupe hash &amp;&amp; photodedupe metadata</span>
+<span class="m">$ photodedupe phash &amp;&amp; photodedupe report</span>
+
+<span class="k">exact duplicates</span>   1,993 sets
+<span class="k">near duplicates</span>      799 sets  <span class="m">(resized, re-saved, WhatsApp copies)</span>
+<span class="k">extra copies</span>       3,866 files
+<span class="k">space to win back</span>  10.2 GB
+
+<span class="m"># for example:</span>
+<span class="m">keep  Photos\2019\IMG_4412.jpg        (has EXIF, larger)</span>
+<span class="m">drop  WhatsApp Images\IMG-2019...jpg  (recompressed copy)</span>
+
+<span class="k">nothing deleted</span> - you review the report first</div>
+    </div>
+    <div>
+      <div class="tags"><span class="tag">open source</span><span class="tag">Python</span><span class="tag">command line</span></div>
+      <h2>photo-dedupe</h2>
+      <p class="lede">Find the copies before you format the old drive.</p>
+      <p>Compares photos and videos across drives: exact copies by hash, and near copies (resized,
+         re-saved, sent through WhatsApp) by perceptual hash. It picks the best version to keep and
+         explains why. Started to clean up an old drive: 103,000 files, 10 GB of duplicates.</p>
+      <ul>
+        <li>Never deletes anything; it writes a report you can check.</li>
+        <li>Resumable: unplug the drive or sleep the laptop, rerun, and it carries on.</li>
+        <li>Prefers the original with EXIF over the chat-app copy, and named folders over Camera Roll.</li>
+      </ul>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/prathamplaystore-svg/photo-dedupe">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Ideas, bug reports and pull requests are welcome on any of the open projects.
+       <a href="https://github.com/prathamplaystore-svg">github.com/prathamplaystore-svg</a></p>
+  </footer>
+</main>
+</body>
+</html>
