@@ -6,7 +6,7 @@
 <title>prathamplaystore · projects</title>
 <meta name="description" content="Small, useful things: a daily find-the-human game, a GPU governor for local AI, and a safe photo duplicate finder.">
 <meta property="og:title" content="prathamplaystore · projects">
-<meta property="og:description" content="sloppd, ai-governor and photo-dedupe.">
+<meta property="og:description" content="sloppd, ai-governor, photo-dedupe and claude-setup.">
 <meta property="og:image" content="https://prathamplaystore.github.io/img/sloppd-light.png">
 <style>
 :root {
@@ -30,12 +30,14 @@ header p { color: var(--muted); margin: 0; max-width: 620px; }
            padding: 40px 0; border-top: 1px solid var(--line); }
 .project:first-of-type { margin-top: 40px; }
 .project.flip .shot { order: 2; }
+.project > * { min-width: 0; }
 .shot img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
 .shot .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .shot .code { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px;
               font: .8rem/1.55 var(--mono); overflow-x: auto; white-space: pre; color: var(--fg); }
 .shot .code .k { color: var(--accent); }
 .shot .code .m { color: var(--muted); }
+.project p code, .project li code { font: .9em var(--mono); background: var(--chip); padding: 1px 5px; border-radius: 4px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
 .tag { font: .72rem/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; background: var(--chip);
        color: var(--muted); padding: 5px 8px; border-radius: 4px; }
@@ -153,6 +155,38 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; color: var(--mute
       </ul>
       <div class="links">
         <a class="btn primary" href="https://github.com/prathamplaystore/photo-dedupe">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="project flip">
+    <div class="shot">
+<div class="code"><span class="m">&gt; /setup</span>
+
+<span class="k">detected</span>     Python CLI · pip + .venv · pytest · ruff
+<span class="k">CLAUDE.md</span>    real commands, rules, "mistakes to avoid"
+<span class="k">workflow</span>     /scope → /plan → /build → … → /ship
+<span class="k">checks</span>       /verify passes  <span class="m">(1 test, lint clean)</span>
+<span class="k">format hook</span>  ruff runs on every file Claude edits
+<span class="k">commit</span>       chore: project setup via /setup
+<span class="k">backup</span>       private GitHub repo created
+
+<span class="m">next: /scope &lt;your idea&gt;</span></div>
+    </div>
+    <div>
+      <div class="tags"><span class="tag">open source</span><span class="tag">Claude Code</span><span class="tag">skill</span></div>
+      <h2>claude-setup</h2>
+      <p class="lede">One command that gets any project ready for Claude Code.</p>
+      <p>Type <code>/setup</code> in a new or existing folder and approve once. It works out the stack,
+         writes a CLAUDE.md with the real commands, and adds a step-by-step workflow where review,
+         QA and security run as separate agents that can't mark their own homework.</p>
+      <ul>
+        <li>Scope, plan, build, review, QA, security and ship, one step at a time.</li>
+        <li>A format hook, pre-approved safe commands and a <code>/verify</code> check.</li>
+        <li>Commits the setup and makes a private GitHub backup.</li>
+      </ul>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/prathamplaystore/claude-setup">View on GitHub</a>
       </div>
     </div>
   </section>
