@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>prathamplaystore · projects</title>
-<meta name="description" content="Small, useful things: a daily find-the-human game, a GPU governor for local AI, and a safe photo duplicate finder.">
+<meta name="description" content="Small, useful things: a daily find-the-human game, skills for AI coding agents, a GPU governor for local AI, a safe photo duplicate finder and a TV guide.">
 <meta property="og:title" content="prathamplaystore · projects">
-<meta property="og:description" content="sloppd, pc-gpu-governor, photo-dedupe, claude-setup and a TV guide for Samsung Tizen.">
+<meta property="og:description" content="sloppd, claude-setup, pratexplain, pc-gpu-governor, photo-dedupe and a TV guide for Samsung Tizen.">
 <meta property="og:image" content="https://prathamplaystore.github.io/img/sloppd-light.png">
 <style>
 :root {
@@ -28,7 +28,9 @@ header h1 { font: 700 2.1rem/1.2 var(--serif); margin: 0 0 8px; }
 header p { color: var(--muted); margin: 0; max-width: 620px; }
 .project { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center;
            padding: 40px 0; border-top: 1px solid var(--line); }
-.project:first-of-type { margin-top: 40px; }
+.group { margin-top: 56px; }
+.group h3 { font: 600 .8rem/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 0 0 6px; }
+.group p { color: var(--muted); margin: 0 0 4px; font-size: .95rem; }
 .project.flip .shot { order: 2; }
 .project > * { min-width: 0; }
 .shot img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
@@ -68,10 +70,12 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; color: var(--mute
 <main>
   <header>
     <h1>Small, useful things</h1>
-    <p>A game, and two tools that grew out of problems on one home PC. The tools are open source,
-       and help making them better is very welcome.</p>
+    <p>A daily game, two skills that make AI coding agents work like a careful team, and a few
+       tools for a shared home PC and TV. Everything except the game is open source, and help
+       making it better is very welcome.</p>
   </header>
 
+  <div class="group"><h3>A game</h3><p>Play it in a minute a day.</p></div>
   <section class="project">
     <div class="shot">
       <div class="pair">
@@ -99,7 +103,64 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; color: var(--mute
       <p class="note" style="margin-top:12px">The source is private for now.</p>
     </div>
   </section>
+  <div class="group"><h3>Skills for AI coding</h3><p>For Claude Code, Codex, Antigravity and other coding agents.</p></div>
+  <section class="project flip">
+    <div class="shot">
+<div class="code"><span class="m">&gt; /setup</span>
 
+<span class="k">detected</span>     Python CLI · pip + .venv · pytest · ruff
+<span class="k">CLAUDE.md</span>    real commands, rules, "mistakes to avoid"
+<span class="k">workflow</span>     /scope → /plan → /build → /check → /ship
+<span class="k">checks</span>       /verify passes  <span class="m">(lint, tests)</span>
+<span class="k">format hook</span>  ruff runs on every file Claude edits
+<span class="k">commit</span>       chore: project setup via /setup
+
+<span class="m">&gt; /check</span>
+<span class="k">review</span>    ✗ Major: CSV breaks on commas  <span class="m">export.py:12</span>
+<span class="k">qa</span>        ✗ 2 of 4 end-to-end tests fail
+<span class="k">security</span>  ✗ High: any user's data via ?user=
+<span class="k">NOT READY</span> <span class="m">- back to /build</span></div>
+    </div>
+    <div>
+      <div class="tags"><span class="tag">open source</span><span class="tag">Claude Code</span><span class="tag">Codex</span><span class="tag">Antigravity</span></div>
+      <h2>claude-setup</h2>
+      <p class="lede">One command that gets any project ready for AI coding.</p>
+      <p>Type <code>/setup</code> in a new or existing folder. It works out the stack, writes a CLAUDE.md
+         and AGENTS.md with the real commands, and adds a step-by-step workflow where review, QA and
+         security run as separate agents that can't mark their own homework.</p>
+      <ul>
+        <li>Scope, plan, build, check and ship, one step at a time; <code>/setup help</code> explains them.</li>
+        <li><code>/check</code> runs review, QA and security in parallel; <code>/build</code> runs independent slices in parallel.</li>
+        <li><code>/audit</code> clean-ups (dead code, lying tests, stale docs), a format hook and <code>/verify</code>.</li>
+        <li>Works in Claude Code, Codex, Antigravity, claude.ai projects and other agents.</li>
+      </ul>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/prathamplaystore/claude-setup">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+  <section class="project">
+    <div class="shot">
+      <img src="img/pratexplain.jpg" alt="A pratexplain report: the C4 container diagram of a sample billing app, with layers colour-coded and planned parts dashed">
+    </div>
+    <div>
+      <div class="tags"><span class="tag">open source</span><span class="tag">Claude Code</span><span class="tag">skill</span><span class="tag">architecture</span></div>
+      <h2>pratexplain</h2>
+      <p class="lede">See what your AI coder actually built.</p>
+      <p>Point it at a codebase or a PRD and it writes one local HTML report for a product manager:
+         C4 diagrams, an as-built map with honest status chips, sequence, data and state diagrams,
+         and under each one what it shows, why it matters, and questions to ask your AI coder.</p>
+      <ul>
+        <li>Light or Deep scan; Explain, Plan or Delta (what changed since last time).</li>
+        <li>PRD vs built, a feature-to-code map, risks and open questions.</li>
+        <li>Reports stay on your machine; nothing is published.</li>
+      </ul>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/prathamplaystore/pratexplain">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+  <div class="group"><h3>For the home</h3><p>Tools that grew out of problems on one shared home PC and TV.</p></div>
   <section class="project flip">
     <div class="shot">
       <img class="light-only" src="img/pc-gpu-governor-light.png" alt="pc-gpu-governor panel: YIELDED because Cyberpunk 2077 is running, with override buttons and Empty GPU now">
@@ -123,7 +184,6 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; color: var(--mute
       </div>
     </div>
   </section>
-
   <section class="project">
     <div class="shot">
 <div class="code"><span class="m">$ photodedupe scan D:\ --label external</span>
@@ -158,41 +218,7 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; color: var(--mute
       </div>
     </div>
   </section>
-
   <section class="project flip">
-    <div class="shot">
-<div class="code"><span class="m">&gt; /setup</span>
-
-<span class="k">detected</span>     Python CLI · pip + .venv · pytest · ruff
-<span class="k">CLAUDE.md</span>    real commands, rules, "mistakes to avoid"
-<span class="k">workflow</span>     /scope → /plan → /build → … → /ship
-<span class="k">checks</span>       /verify passes  <span class="m">(1 test, lint clean)</span>
-<span class="k">format hook</span>  ruff runs on every file Claude edits
-<span class="k">commit</span>       chore: project setup via /setup
-<span class="k">backup</span>       private GitHub repo created
-
-<span class="m">next: /scope &lt;your idea&gt;</span></div>
-    </div>
-    <div>
-      <div class="tags"><span class="tag">open source</span><span class="tag">Claude Code</span><span class="tag">skill</span></div>
-      <h2>claude-setup</h2>
-      <p class="lede">One command that gets any project ready for Claude.</p>
-      <p>Type <code>/setup</code> in a new or existing folder and approve once. It works out the stack,
-         writes a CLAUDE.md with the real commands, and adds a step-by-step workflow where review,
-         QA and security run as separate agents that can't mark their own homework.</p>
-      <ul>
-        <li>Scope, plan, build, review, QA, security and ship, one step at a time.</li>
-        <li>A format hook, pre-approved safe commands and a <code>/verify</code> check.</li>
-        <li>Commits the setup and makes a private GitHub backup.</li>
-        <li>Works in Claude Code, claude.ai projects, the Agent SDK and other agents.</li>
-      </ul>
-      <div class="links">
-        <a class="btn primary" href="https://github.com/prathamplaystore/claude-setup">View on GitHub</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="project">
     <div class="shot">
       <img src="img/tv-guide.jpg" alt="The TV Guide home screen: tabs for Asha, Ravi and Together, a big Continue watching card for The Twilight Zone on Netflix, and a row of shows from Netflix, JioHotstar and Prime">
     </div>
